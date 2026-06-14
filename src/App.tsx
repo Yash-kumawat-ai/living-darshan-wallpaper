@@ -14,7 +14,7 @@ export default function App() {
         <div className="mx-auto min-h-screen max-w-md bg-[#1a0800]">
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/wallpapers" element={<WallpaperPage />} />
+            <Route path="/wallpaper" element={<WallpaperPage />} />
             <Route
               path="/admin/wallpaper-upload"
               element={
