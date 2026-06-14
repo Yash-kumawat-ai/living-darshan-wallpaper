@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Mukta", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Tiro Devanagari Hindi", "Noto Serif Devanagari", ui-serif, serif;
 
   /* Temple / darshan palette */
@@ -21,6 +21,7 @@
 
   body {
     margin: 0;
+    font-family: var(--font-sans);
     background-color: var(--color-temple-bg);
     color: #fde9c8;
     -webkit-font-smoothing: antialiased;

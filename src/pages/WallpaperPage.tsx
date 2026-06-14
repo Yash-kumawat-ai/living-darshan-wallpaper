@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react"
+import { Sparkles } from "lucide-react"
 import { useWallpapers } from "@/hooks/useWallpapers"
 import { useUser } from "@/lib/user-context"
 import { WallpaperCard } from "@/components/wallpaper/WallpaperCard"
@@ -73,7 +74,10 @@ export function WallpaperPage() {
           {/* Featured */}
           {featured.length > 0 && (
             <section className="mt-4">
-              <h2 className="px-5 font-serif text-lg text-amber-200">✦ Featured Darshan</h2>
+              <h2 className="flex items-center gap-2 px-5 font-serif text-lg text-amber-200">
+              <Sparkles size={16} className="text-amber-300" />
+              Featured Darshan
+            </h2>
               <div className="no-scrollbar mt-3 flex gap-3 overflow-x-auto px-5 pb-2">
                 {featured.map((w) => (
                   <WallpaperCard key={w.id} wallpaper={w} onPreview={setActive} featured />

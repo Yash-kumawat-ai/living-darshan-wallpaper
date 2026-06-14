@@ -8,6 +8,6 @@ import { useUser } from "@/lib/user-context"
  */
 export function AdminRoute({ children }: { children: ReactNode }) {
   const { isAdmin } = useUser()
-  if (!isAdmin) return <Navigate to="/wallpaper" replace />
+  if (!isAdmin) return <Navigate to="/wallpapers" replace />
   return <>{children}</>
 }

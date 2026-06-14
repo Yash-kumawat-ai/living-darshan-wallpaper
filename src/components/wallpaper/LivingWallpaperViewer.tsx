@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Download, Share2, X } from "lucide-react"
+import { Download, Share2, Sparkles, X } from "lucide-react"
 import { useParallax } from "@/hooks/useParallax"
 import { useGyroPermission } from "@/hooks/useGyroPermission"
 import { supabase, isSupabaseConfigured } from "@/lib/supabase"
@@ -120,7 +120,7 @@ export function LivingWallpaperViewer({ wallpaper, userTier, onClose }: Props) {
           .eq("id", wallpaper.id)
       }
 
-      toast.success("दर्शन सहेजा गया ✦")
+      toast.success("दर्शन सहेजा गया")
     } catch (err) {
       console.error("[v0] download error:", err)
       toast.error("डाउनलोड विफल — कृपया पुनः प्रयास करें")
@@ -193,7 +193,7 @@ export function LivingWallpaperViewer({ wallpaper, userTier, onClose }: Props) {
           inset: "-30px",
           width: "calc(100% + 60px)",
           height: "calc(100% + 60px)",
-          objectFit: "contain",
+          objectFit: "cover",
           objectPosition: "center",
           transform: `translateX(${xOffset * 0.35}px) translateY(${yOffset * 0.35}px)`,
           transition: "transform 0.1s ease-out",
@@ -236,8 +236,10 @@ export function LivingWallpaperViewer({ wallpaper, userTier, onClose }: Props) {
         className="absolute inset-x-0 top-20 z-20 text-center transition-opacity duration-1000"
         style={{ opacity: showHint ? 1 : 0 }}
       >
-        <p className="text-sm tracking-[0.3em] text-amber-200/70">
-          {"✦ फ़ोन हिलाएं — दर्शन अनुभव करें ✦"}
+        <p className="flex items-center justify-center gap-2 text-sm tracking-[0.2em] text-amber-200/70">
+          <Sparkles size={14} className="text-amber-300" />
+          {"फ़ोन हिलाएं — दर्शन अनुभव करें"}
+          <Sparkles size={14} className="text-amber-300" />
         </p>
       </div>
 
@@ -275,9 +277,10 @@ export function LivingWallpaperViewer({ wallpaper, userTier, onClose }: Props) {
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/60">
           <button
             onClick={requestPermission}
-            className="rounded-full bg-[#f97316] px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-orange-900/50"
+            className="flex items-center gap-2 rounded-full bg-[#f97316] px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-orange-900/50"
           >
-            {"✨ दर्शन अनुभव शुरू करें"}
+            <Sparkles size={20} />
+            {"दर्शन अनुभव शुरू करें"}
           </button>
         </div>
       )}
